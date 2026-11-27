@@ -6,6 +6,7 @@
  * Links com o mesmo data-lightbox viram uma sequência (setas trocam a foto).
  * A legenda vem do <figcaption> da figura; sem ele, do alt da imagem.
  * Sem JavaScript (ou num navegador sem <dialog>), o link abre a foto grande direto.
+ * Fotos acrescentadas depois do carregamento (as da zona segura, com blob: no href) também abrem.
  *
  * Zoom: roda do mouse, clique, toque duplo, pinça com dois dedos, botões e as teclas + - 0.
  * Com zoom, arraste para mover. Sem zoom, deslize para o lado para trocar de foto.
@@ -13,8 +14,7 @@
 (function () {
   'use strict';
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
-  if (!links.length || typeof HTMLDialogElement !== 'function') return;
+  if (typeof HTMLDialogElement !== 'function') return;
 
   var MIN = 1, MAX = 4, STEP = 1.6, TAP_ZOOM = 2.5;
   var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
@@ -117,18 +117,21 @@
 
   function close() { if (dlg.open) dlg.close(); }
 
-  links.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0) return; // nova aba continua valendo
-      e.preventDefault();
-      var name = a.getAttribute('data-lightbox');
-      group = links.filter(function (l) { return l.getAttribute('data-lightbox') === name; });
-      opener = a;
-      hint.textContent = T(coarse ? 'lb.hintTouch' : 'lb.hintMouse');
-      document.documentElement.classList.add('lb-open');
-      dlg.showModal();
-      show(group.indexOf(a));
+  // Delegado no documento: vale também para fotos montadas depois (as da zona segura).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-lightbox]');
+    if (!a || !a.getAttribute('href')) return; // foto da zona segura ainda chegando
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0) return; // nova aba continua valendo
+    e.preventDefault();
+    var name = a.getAttribute('data-lightbox');
+    group = Array.prototype.filter.call(document.querySelectorAll('a[data-lightbox]'), function (l) {
+      return l.getAttribute('data-lightbox') === name && l.getAttribute('href');
     });
+    opener = a;
+    hint.textContent = T(coarse ? 'lb.hintTouch' : 'lb.hintMouse');
+    document.documentElement.classList.add('lb-open');
+    dlg.showModal();
+    show(group.indexOf(a));
   });
 
   dlg.addEventListener('close', function () {

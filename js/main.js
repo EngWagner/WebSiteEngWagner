@@ -165,7 +165,7 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   // ---------- Nível das habilidades em texto, para leitores de tela ----------
-  document.querySelectorAll('.bento .chip[data-nivel]').forEach(function (chip) {
+  document.querySelectorAll('.bento .chip[data-nivel], .tech-cloud .tech[data-nivel]').forEach(function (chip) {
     var sr = document.createElement('span');
     sr.className = 'sr-only';
     sr.textContent = ' ' + T('lvl.' + chip.getAttribute('data-nivel'));

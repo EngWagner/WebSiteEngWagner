@@ -61,7 +61,8 @@ Cada item é um bloco de HTML marcado com comentário — copie, cole e preencha
 | Habilidade | `<li class="chip" data-nivel="diario\|solido\|conhecimento">` | dentro da categoria |
 | Projeto | `<article class="card project ...">` | `#projetos` |
 | Interesse ou hobby | `<article class="card interest ...">` | `#interesses` |
-| Interesse em destaque, com fotos | `<article class="card interest interest-feature ...">`; fotos quadradas em `images/interesses/` (480 e 800 px, mais a `-full` que abre ampliada; WebP sem metadados) | `#interesses` |
+| Interesse em destaque, com fotos | `<article class="card interest interest-feature ...">`. As fotos são **restritas**: não ficam neste repositório. Vão para `private/photos/{id}-{480\|800\|full}.webp` no repositório da zona segura (quadradas, WebP sem metadados), entram na lista `garden` do `content.json` e sobem com `npm run seed:remote`. Aqui fica só a prévia trancada | `#interesses` |
+| Tecnologia na nuvem de Habilidades | `<li class="tech" data-nivel="...">` dentro de `.tech-cloud`; o logo é um `<symbol id="t-nome">` em `images/tech-icons.svg` | `#habilidades` |
 | Foto que abre ampliada, com zoom | `<a href="...-full.webp" data-lightbox="grupo">` em volta do `<img>` (`js/lightbox.js`) | qualquer seção |
 
 As grades se ajustam sozinhas ao número de cartões; nada precisa mudar no CSS

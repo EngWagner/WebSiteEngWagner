@@ -51,14 +51,14 @@
   <link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="../css/tokens.css?v=20261112">
-  <link rel="stylesheet" href="../css/styles.css?v=20261112">
+  <link rel="stylesheet" href="../css/tokens.css?v=20261127">
+  <link rel="stylesheet" href="../css/styles.css?v=20261127">
 
-  <script defer src="../js/strings.js?v=20261112"></script>
-  <script defer src="../js/polygons.js?v=20261112"></script>
-  <script defer src="../js/zone.js?v=20261112"></script>
-  <script defer src="../js/main.js?v=20261112"></script>
-  <script defer src="../js/lightbox.js?v=20261112"></script>
+  <script defer src="../js/strings.js?v=20261127"></script>
+  <script defer src="../js/polygons.js?v=20261127"></script>
+  <script defer src="../js/zone.js?v=20261127"></script>
+  <script defer src="../js/main.js?v=20261127"></script>
+  <script defer src="../js/lightbox.js?v=20261127"></script>
 
   <!-- Google Analytics (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HW10G16KTK"></script>
@@ -287,10 +287,26 @@
         </header>
 
         <div class="about-grid">
-          <div class="prose reveal">
-            <p>I started in IT in mid-<strong>2014</strong> as a computer technician and later moved to technical support. Since then I have worked on the service desk of a multinational, earned my degree in <strong>Computer Engineering</strong>, moved into software development for good and completed two postgraduate programs.</p>
-            <p>Today I build with <strong>.NET 10</strong>, <strong>Next.js</strong> and <strong>PostgreSQL</strong> for a laboratory with branches in Brazil and Paraguay — from web and mobile to infrastructure — with AI agents in my daily work. After hours, I run my own ventures — the <strong>Uaus</strong> store, <strong>iMenu</strong> and <strong>Alphamira</strong> — and study the financial markets.</p>
-            <p>This site follows what I stand for at work: the professional side is public; the personal side lives in the <strong>secure zone</strong>, with verified and logged access.</p>
+          <div class="about-main">
+            <div class="prose reveal">
+              <p>I started in IT in mid-<strong>2014</strong> as a computer technician and later moved to technical support. Since then I have worked on the service desk of a multinational, earned my degree in <strong>Computer Engineering</strong>, moved into software development for good and completed two postgraduate programs.</p>
+              <p>Today I build with <strong>.NET 10</strong>, <strong>Next.js</strong> and <strong>PostgreSQL</strong> for a laboratory with branches in Brazil and Paraguay — from web and mobile to infrastructure — with AI agents in my daily work. After hours, I run my own ventures — the <strong>Uaus</strong> store, <strong>iMenu</strong> and <strong>Alphamira</strong> — and study the financial markets.</p>
+              <p>This site follows what I stand for at work: the professional side is public; the personal side lives in the <strong>secure zone</strong>, with verified and logged access.</p>
+            </div>
+            <!-- VISÃO DE MERCADO — pública de propósito (é conteúdo profissional). Atualize o texto e a data do selo. -->
+            <article class="card reveal tone-violet vision">
+              <span class="card-glow" aria-hidden="true"></span>
+              <div class="vision-head">
+                <span class="card-icon"><svg class="i i-sm" aria-hidden="true"><use href="#i-trending"/></svg></span>
+                <h3>How I see IT in 2027</h3>
+                <span class="class-tag">Updated in 2026</span>
+              </div>
+              <div class="vision-body">
+                <p>With AI agents, writing code is no longer the bottleneck: an agent delivers in minutes what used to take days, with tests, security checks and documentation included. That is why I believe the role of the “programmer”, in the sense of someone who only turns requirements into syntax, will shrink fast.</p>
+                <p>What gains value is what comes before and after the code: understanding the business, turning ideas into clear, tangible rules, designing the architecture and deciding what to build — without being tied to one language. That is how I see my career from here on: more <strong>solutions architect</strong> than programmer.</p>
+                <p>And experience still makes the difference where the agent cannot see on its own: <strong>security</strong>, behavior under <strong>load</strong>, <strong>logs</strong> and <strong>performance</strong> in production.</p>
+              </div>
+            </article>
           </div>
 
           <!-- RESTRITO: o texto real chega do Worker depois da verificação -->
@@ -477,6 +493,37 @@
           <p class="section-sub">Grouped by area. The marker shows how much I use each one — no made-up percentages.</p>
         </header>
 
+        <!-- NUVEM DE TECNOLOGIAS — o tamanho segue data-nivel (diario > solido > conhecimento).
+             Logos em images/tech-icons.svg (símbolo "t-nome"). Para acrescentar, copie um <li> (nos dois idiomas);
+             a ordem alterna tamanhos para a nuvem ficar equilibrada. -->
+        <figure class="tech-cloud-wrap reveal">
+          <ul class="tech-cloud" aria-label="Technologies I use the most">
+          <li class="tech" data-nivel="conhecimento"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-angularjs"/></svg><span>AngularJS</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-jira"/></svg><span>Jira</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-mongodb"/></svg><span>MongoDB</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-visualstudio"/></svg><span>Visual Studio</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-aws"/></svg><span>AWS</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-csharp"/></svg><span>C#</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-dotnet"/></svg><span>.NET</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-postgresql"/></svg><span>PostgreSQL</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-sqlserver"/></svg><span>SQL Server</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-html5"/></svg><span>HTML5</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-grafana"/></svg><span>Grafana</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-github"/></svg><span>GitHub</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-nextjs"/></svg><span>Next.js</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-claude"/></svg><span>Claude Code</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-git"/></svg><span>Git</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-dynamodb"/></svg><span>DynamoDB</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-efcore"/></svg><span>Entity Framework</span></li>
+          <li class="tech" data-nivel="diario"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-windows"/></svg><span>Windows Server</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-javascript"/></svg><span>JavaScript</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-linux"/></svg><span>Linux</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-datadog"/></svg><span>Datadog</span></li>
+          <li class="tech" data-nivel="solido"><svg class="tech-logo" aria-hidden="true"><use href="../images/tech-icons.svg#t-css"/></svg><span>CSS</span></li>
+          </ul>
+          <figcaption>Size follows how much I use each one.</figcaption>
+        </figure>
+
         <div class="bento-head reveal">
           <ul class="legend">
             <li class="chip" data-nivel="diario">Daily use</li>
@@ -636,9 +683,9 @@
         </header>
 
         <div class="interests">
-          <!-- INTERESSE EM DESTAQUE — cartão largo com fotos. Fotos: images/interesses/, quadradas,
-               em 480 e 800 px, mais a -full que abre ampliada (WebP, sem metadados).
-               Troque, tire ou acrescente <li> na lista .garden. -->
+          <!-- INTERESSE EM DESTAQUE — cartão largo. As fotos são RESTRITAS: não ficam neste repositório.
+               Elas moram no Worker da zona segura (private/photos/{id}-{480|800|full}.webp, quadradas, WebP sem
+               metadados) e entram pela lista "garden" do content.json. Aqui fica só a prévia trancada. -->
           <article class="card interest interest-feature reveal tone-teal">
             <span class="card-glow" aria-hidden="true"></span>
             <div class="feature-text">
@@ -649,36 +696,24 @@
                 <li class="chip">Grafting</li><li class="chip">Air layering</li><li class="chip">Cuttings</li><li class="chip">Intercropping</li>
               </ul>
             </div>
-            <ul class="garden" aria-label="Photos of my seedlings">
-              <li><figure>
-                <a href="../images/interesses/enxertos-manga-abacate-full.webp" data-lightbox="mudas">
-                  <img src="../images/interesses/enxertos-manga-abacate-800.webp" srcset="../images/interesses/enxertos-manga-abacate-480.webp 480w, ../images/interesses/enxertos-manga-abacate-800.webp 800w" sizes="(min-width: 900px) 290px, calc(50vw - 46px)" width="800" height="800" loading="lazy" decoding="async"
-                       alt="Freshly grafted Palmer mango and avocado seedlings under plastic bags; the avocado seed shows at the base of the pot">
-                </a>
-                <figcaption>Palmer mango and avocado grafts</figcaption>
-              </figure></li>
-              <li><figure>
-                <a href="../images/interesses/alporquia-acerola-full.webp" data-lightbox="mudas">
-                  <img src="../images/interesses/alporquia-acerola-800.webp" srcset="../images/interesses/alporquia-acerola-480.webp 480w, ../images/interesses/alporquia-acerola-800.webp 800w" sizes="(min-width: 900px) 290px, calc(50vw - 46px)" width="800" height="800" loading="lazy" decoding="async"
-                       alt="An air layer on an acerola branch, wrapped in plastic and tied with string">
-                </a>
-                <figcaption>Acerola air layer</figcaption>
-              </figure></li>
-              <li><figure>
-                <a href="../images/interesses/consorcio-milho-mandioca-abobora-full.webp" data-lightbox="mudas">
-                  <img src="../images/interesses/consorcio-milho-mandioca-abobora-800.webp" srcset="../images/interesses/consorcio-milho-mandioca-abobora-480.webp 480w, ../images/interesses/consorcio-milho-mandioca-abobora-800.webp 800w" sizes="(min-width: 900px) 290px, calc(50vw - 46px)" width="800" height="800" loading="lazy" decoding="async"
-                       alt="Corn, cassava and pumpkin plants growing together in red soil">
-                </a>
-                <figcaption>Corn, cassava and pumpkin, intercropped</figcaption>
-              </figure></li>
-              <li><figure>
-                <a href="../images/interesses/estaquia-amora-pinha-full.webp" data-lightbox="mudas">
-                  <img src="../images/interesses/estaquia-amora-pinha-800.webp" srcset="../images/interesses/estaquia-amora-pinha-480.webp 480w, ../images/interesses/estaquia-amora-pinha-800.webp 800w" sizes="(min-width: 900px) 290px, calc(50vw - 46px)" width="800" height="800" loading="lazy" decoding="async"
-                       alt="Mulberry and sugar apple cuttings sprouting in a bag of soil">
-                </a>
-                <figcaption>Mulberry and sugar apple cuttings</figcaption>
-              </figure></li>
-            </ul>
+            <!-- RESTRITO: as fotos chegam do Worker depois da verificação -->
+            <div class="garden-slot" data-zone-slot="garden">
+              <div class="garden-locked">
+                <ul class="garden-tiles" aria-hidden="true">
+                  <li><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg><span>Grafting</span></li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg><span>Air layering</span></li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg><span>Intercropping</span></li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg><span>Cuttings</span></li>
+                </ul>
+                <div class="garden-lock">
+                  <span class="class-tag is-restricted"><svg class="i i-sm" aria-hidden="true"><use href="#i-lock"/></svg><span>Restricted</span></span>
+                  <p>These photos are from my personal life, so they live in the secure zone.</p>
+                  <button class="btn btn-ghost btn-sm" type="button" data-zone-open>
+                    <svg class="i i-sm" aria-hidden="true"><use href="#i-shield"/></svg><span>See the photos</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </article>
           <!-- /INTERESSE EM DESTAQUE -->
 

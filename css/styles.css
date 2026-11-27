@@ -394,11 +394,47 @@ html.zone-on .zone-tip .tip-on { display: block; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .82rem; color: var(--text-muted); }
 .legend .chip { border: 0; background: none; padding: 0; color: var(--text-muted); font-size: .82rem; }
 
+/* Nuvem de tecnologias (Habilidades): o tamanho segue o nível de uso */
+.tech-cloud-wrap { margin: 0 0 36px; }
+.tech-cloud {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px;
+  max-width: 920px; margin: 0 auto; padding: 8px 0;
+}
+.tech {
+  display: inline-flex; align-items: center; gap: 9px; line-height: 1.2;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+  font-family: var(--font-display, inherit); font-weight: 600; color: var(--text);
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+}
+.tech-logo { width: 1.45em; height: 1.45em; flex: none; }
+.tech[data-nivel="diario"] { font-size: 1.22rem; padding: 10px 18px; border-color: var(--border-strong); }
+.tech[data-nivel="solido"] { font-size: .98rem; }
+.tech[data-nivel="conhecimento"] { font-size: .84rem; color: var(--text-muted); }
+.tech:nth-child(3n+1) { transform: translateY(-4px); }
+.tech:nth-child(4n+2) { transform: translateY(5px); }
+.tech:hover { transform: translateY(-3px) scale(1.04); border-color: var(--accent); box-shadow: 0 8px 26px -12px var(--accent); }
+.tech-cloud-wrap figcaption { margin-top: 14px; text-align: center; font-size: .8rem; color: var(--text-muted); }
+@media (max-width: 599px) {
+  .tech-cloud { gap: 8px; }
+  .tech[data-nivel="diario"] { font-size: 1.02rem; padding: 8px 14px; }
+  .tech[data-nivel="solido"] { font-size: .88rem; padding: 6px 12px; }
+  .tech[data-nivel="conhecimento"] { font-size: .78rem; padding: 6px 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .tech, .tech:hover { transform: none; } }
+
 /* ---------- Sobre ---------- */
 .about-grid { display: grid; gap: 20px; }
 .prose p { color: var(--text-muted); font-size: 1.04rem; }
 .prose p + p { margin-top: 16px; }
 .prose strong { color: var(--text); font-weight: 600; }
+.about-main { display: grid; gap: 28px; align-content: start; }
+/* Visão de mercado (Sobre) */
+.vision-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.vision-head h3 { font-size: 1.1rem; margin-right: auto; }
+.vision-head .card-icon { margin: 0; }
+.vision-body { margin-top: 14px; display: grid; gap: 12px; }
+.vision-body p { color: var(--text-muted); font-size: .95rem; }
+.vision-body strong { color: var(--text); font-weight: 600; }
 @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 32px; align-items: start; } }
 
 /* Conteúdo restrito (tarjas) */
@@ -418,6 +454,26 @@ html.zone-on .zone-tip .tip-on { display: block; }
 
 .story { margin-top: 14px; }
 .story p { color: var(--text-muted); }
+.story > * + * { margin-top: 14px; }
+.story h4 { margin-top: 24px; font-size: 1rem; color: var(--text); }
+.story-photo {
+  position: relative; margin: 18px 0 4px; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2);
+}
+.story-photo a { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.story-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story-photo figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 26px 12px 8px; pointer-events: none;
+  font-size: .8rem; font-weight: 500; color: #fff; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .75));
+}
+/* Fim da história: segue para "Fora do código" */
+.story-more {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  font-weight: 600; font-size: .92rem; color: var(--zone); text-decoration: none;
+}
+.story-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.story-more .i { transition: transform .2s var(--ease); }
+.story-more:hover .i { transform: translateY(2px); }
 .story p + p { margin-top: 14px; }
 .story strong { color: var(--text); }
 .unlocked-tag { margin-top: 18px; }
@@ -526,6 +582,34 @@ html.zone-on .zone-tip .tip-on { display: block; }
   .interest-feature { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 32px; align-items: center; padding: 28px; }
   .garden figcaption { font-size: .8rem; }
 }
+/* Fotos restritas: chegam do Worker; enquanto isso, um brilho no lugar */
+.garden figure.is-loading, .story-photo.is-loading {
+  background: linear-gradient(90deg, var(--redact) 0%, var(--redact-hi) 50%, var(--redact) 100%);
+  background-size: 220% 100%; animation: shimmer 2.8s linear infinite;
+}
+.garden figure.is-loading a::after, .garden figure.is-failed a::after { display: none; }
+.garden figure.is-loading img:not([src]), .garden figure.is-failed img:not([src]),
+.story-photo img:not([src]) { visibility: hidden; }
+
+/* Prévia trancada (versão pública): ícones no lugar das fotos e o convite para a zona segura */
+.garden-locked { position: relative; border-radius: 16px; overflow: hidden; }
+.garden-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.garden-tiles li {
+  aspect-ratio: 1; display: grid; place-content: center; justify-items: center; gap: 10px;
+  border-radius: 14px; border: 1px dashed var(--border-strong); background: var(--surface-2);
+  color: var(--text-muted); font-size: .8rem; font-weight: 500;
+}
+.garden-tiles .i { width: 34px; height: 34px; color: var(--zone); opacity: .55; }
+.garden-lock {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(300px, calc(100% - 24px)); display: grid; justify-items: center; gap: 12px;
+  padding: 20px 18px; text-align: center; border-radius: 16px;
+  border: 1px solid rgb(var(--zone-rgb) / .35); background: var(--surface-solid);
+  box-shadow: 0 18px 48px -18px rgb(0 0 0 / .6), 0 0 0 6px rgb(var(--zone-rgb) / .06);
+}
+.garden-lock p { max-width: 30ch; font-size: .9rem; color: var(--text); margin: 0; }
+@media (max-width: 479px) { .garden-tiles li { font-size: .72rem; } .garden-tiles .i { width: 26px; height: 26px; } }
+
 /* Cada foto abre ampliada (js/lightbox.js); a lupa no canto avisa que dá para clicar */
 .garden a { display: block; width: 100%; height: 100%; cursor: zoom-in; }
 .garden a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 14px; }

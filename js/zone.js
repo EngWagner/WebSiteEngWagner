@@ -13,6 +13,8 @@
  *     429 → muitas tentativas
  *   GET  {endpoint}/cv?lang=pt|en   cabeçalho Authorization: Bearer {session}
  *     200 → o PDF · 401 → sessão vencida
+ *   GET  {endpoint}/photo?id={id}&size=480|800|full   Authorization: Bearer {session}
+ *     200 → a foto (WebP) · 401 → sessão vencida
  *   GET  {endpoint}/status   → { available } — consultado antes de mostrar o termo
  *
  * Acesso recusado (por exemplo, fora dos países permitidos no Worker): o
@@ -21,9 +23,16 @@
  *   content = {
  *     phone: "+55 ...", whatsapp: "55...", email: "...",
  *     location: { pt, en }, instagram: "https://...", facebook: "https://...",
- *     story: { pt: ["parágrafo com **negrito**", ...], en: [...] },
+ *     story: { pt: [item, ...], en: [...] },   item = "parágrafo com **negrito**"
+ *                                              | { h: "subtítulo" }
+ *                                              | { photo: "id", caption: "...", alt: "..." }
+ *     garden: [{ id, caption: { pt, en }, alt: { pt, en } }],   fotos do "Fora do código"
  *     cv: true
  *   }
+ *
+ * As fotos também são restritas: o repositório do site não tem nenhuma. Elas
+ * chegam do Worker com a sessão no cabeçalho e viram blob: URLs, descartadas
+ * quando a sessão acaba.
  *
  * O que vem do servidor é montado com textContent — nunca innerHTML —, para que
  * um conteúdo adulterado não vire script na página.
@@ -111,6 +120,64 @@
     ]);
   }
 
+  // ---------- Fotos: baixadas com a sessão no cabeçalho, nunca com ela na URL ----------
+  var photoCache = {}; // "id:tamanho" → Promise<blob: URL>
+
+  function photoUrl(id, size) {
+    var key = id + ':' + size;
+    if (!photoCache[key]) {
+      var session = readSession();
+      if (!session || !ENDPOINT) return Promise.reject(new Error('locked'));
+      photoCache[key] = fetch(ENDPOINT + '/photo?id=' + encodeURIComponent(id) + '&size=' + size, {
+        headers: { Authorization: 'Bearer ' + session.token },
+        credentials: 'omit'
+      }).then(function (res) {
+        if (res.status === 401) { clearSession(); render(); throw new Error('expired'); }
+        if (!res.ok) throw new Error('http');
+        return res.blob();
+      }).then(function (blob) {
+        return URL.createObjectURL(blob);
+      });
+      photoCache[key].catch(function () { delete photoCache[key]; });
+    }
+    return photoCache[key];
+  }
+
+  function dropPhotos() {
+    Object.keys(photoCache).forEach(function (key) {
+      photoCache[key].then(function (url) { URL.revokeObjectURL(url); }, function () {});
+    });
+    photoCache = {};
+  }
+
+  /** Tamanho da miniatura pela largura que ela ocupa na tela. */
+  function thumbSize(cssWidth) {
+    return cssWidth * (window.devicePixelRatio || 1) <= 480 ? '480' : '800';
+  }
+
+  /**
+   * <figure> com a foto restrita: miniatura primeiro; o link aponta para ela até
+   * a versão grande chegar, e aí a ampliação (js/lightbox.js) usa a grande.
+   */
+  function photoFigure(id, caption, alt, group, cssWidth) {
+    var img = el('img', { alt: alt || '', width: '800', height: '800', decoding: 'async' });
+    var link = el('a', { 'data-lightbox': group, 'aria-busy': 'true' }, [img]);
+    var fig = el('figure', { class: 'is-loading' }, [link, caption ? el('figcaption', { text: caption }) : null]);
+
+    photoUrl(id, thumbSize(cssWidth)).then(function (url) {
+      img.src = url;
+      link.href = url;
+      link.removeAttribute('aria-busy');
+      fig.classList.remove('is-loading');
+      return photoUrl(id, 'full');
+    }).then(function (url) {
+      link.href = url;
+    }, function () {
+      if (!link.getAttribute('href')) fig.classList.replace('is-loading', 'is-failed');
+    });
+    return fig;
+  }
+
   // ---------- O que cada slot mostra com a zona aberta ----------
   var RENDER = {
     'hero-cta': function (c) {
@@ -119,9 +186,30 @@
     },
     'story': function (c) {
       var story = el('div', { class: 'story' });
-      var paragraphs = (c.story && (c.story[T.lang] || c.story.pt)) || [];
-      paragraphs.forEach(function (p) { story.appendChild(richText(el('p'), p)); });
-      return [el('span', { class: 'card-glow', 'aria-hidden': 'true' }), unlockedHead(T('zone.story')), story];
+      var items = (c.story && (c.story[T.lang] || c.story.pt)) || [];
+      items.forEach(function (item) {
+        if (typeof item === 'string') story.appendChild(richText(el('p'), item));
+        else if (item && item.h) story.appendChild(el('h4', { text: pick(item.h) }));
+        else if (item && typeof item.photo === 'string') {
+          var fig = photoFigure(item.photo, pick(item.caption), pick(item.alt), 'historia', 520);
+          fig.className += ' story-photo';
+          story.appendChild(fig);
+        }
+      });
+      // A história continua no que acontece longe da tela.
+      var more = el('a', { class: 'story-more', href: '#interesses' }, [
+        el('span', { text: T('zone.storyMore') }), icon('arrow-down')
+      ]);
+      return [el('span', { class: 'card-glow', 'aria-hidden': 'true' }), unlockedHead(T('zone.story')), story, more];
+    },
+    'garden': function (c) {
+      var list = el('ul', { class: 'garden', 'aria-label': T('zone.gardenLabel') });
+      var cell = window.innerWidth >= 900 ? 290 : (window.innerWidth - 92) / 2;
+      (Array.isArray(c.garden) ? c.garden : []).forEach(function (g) {
+        if (!g || typeof g.id !== 'string') return;
+        list.appendChild(el('li', {}, [photoFigure(g.id, pick(g.caption), pick(g.alt), 'mudas', cell)]));
+      });
+      return list.childNodes.length ? [list] : null;
     },
     'contact': function (c) {
       var rows = [];
@@ -177,12 +265,16 @@
 
     Object.keys(slots).forEach(function (name) {
       var slot = slots[name];
-      if (session && RENDER[name]) {
-        slot.el.replaceChildren.apply(slot.el, RENDER[name](session.content || {}));
+      var nodes = session && RENDER[name] ? RENDER[name](session.content || {}) : null;
+      if (nodes) {
+        slot.el.replaceChildren.apply(slot.el, nodes);
+        slot.el.classList.add('is-unlocked');
       } else {
         slot.el.innerHTML = slot.html; // o HTML original, da própria página
+        slot.el.classList.remove('is-unlocked');
       }
     });
+    if (!session) dropPhotos();
 
     if (classLine) classLine.textContent = T(session ? 'footer.full' : 'footer.public');
     if (zoneBtn) {
